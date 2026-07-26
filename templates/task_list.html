@@ -1,0 +1,38 @@
+{% extends "base.html" %} 
+{% block content %}
+    <div class="card main-card p-4 bg-white col-md-5 mx-auto">
+        <h4 class="fw-bold text-center mb-4">Task List</h4>
+        <a href="{% url 'add_task' %}" class="btn btn-primary mt-3">Add Task</a>
+        {% for task in tasks %}
+            <div class="border rounded p-3 mt-3">
+                <div>
+                    <h5 class="{% if task.completed %} text-decoration-line-through{% endif %}">{{ task.title }}
+                    </h5>
+                    <small class="text-muted"> 
+                        Due Date: {{ task.due_date }}
+                    </small>
+                </div>
+            </div>
+            <div>
+                {% if task.completed%}
+                    <span class="badge bg-success">Completed</span>
+                {% else %}
+                    <span class="badge bg-warning text-dark">Pending</span>
+                {% endif %}
+            </div>  
+        <div class="mt-2">
+            <a href="{% url 'update_task' task.id %}" class="btn btn-outline-info btn-sm btn-custom">Edit</a>
+            <form action="{% url 'delete_task' task.id %}" method="post" style="display: inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-link p-0 m-0 align-baseline">Delete</button>
+            </form> 
+        </div>       
+        
+        {% empty %}
+        <div class="alert alert-info mt-3" role="alert">
+            No tasks found. Please add a task.
+        </div>
+      
+        {% endfor %}
+    </div>
+{% endblock %}

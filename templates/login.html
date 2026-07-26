@@ -1,0 +1,22 @@
+  {% extends "base.html" %} 
+  {% block content %}
+  <div class="card main-card p-4 bg-white col-md-5 mx-auto">
+    <h4 class="fw-bold text-center mb-4">Login</h4>
+
+<form action="" method="post" class="col-md-5 mx-auto mt-4">
+    {% csrf_token %}
+    <div class="mb-3">
+        <label for="username" class="form-label">Username</label>
+        <input type="text" class="form-control" id="username" name="username" required>
+    </div>
+    <div class="mb-3">
+        <label for="password" class="form-label">password</label>
+        <input type="password" class="form-control" id="password" name="password" required>
+    </div>
+    <button class="btn btn-success w-100" type="submit">
+        Login
+
+    </button>
+</form>
+</div>
+        {% endblock %}
